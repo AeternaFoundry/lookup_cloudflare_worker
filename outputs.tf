@@ -30,6 +30,10 @@ output "worker_lookup_observability" {
   description = "Map of observability values across all worker_lookup, keyed the same as var.worker_lookup except keys with no observability are omitted"
   value       = { for k, v in data.cloudflare_worker.worker_lookup : k => v.observability if v.observability != null && length(v.observability) > 0 }
 }
+output "worker_lookup_previews_base_config" {
+  description = "Map of previews_base_config values across all worker_lookup, keyed the same as var.worker_lookup except keys with no previews_base_config are omitted"
+  value       = { for k, v in data.cloudflare_worker.worker_lookup : k => v.previews_base_config if v.previews_base_config != null && length(v.previews_base_config) > 0 }
+}
 output "worker_lookup_references" {
   description = "Map of references values across all worker_lookup, keyed the same as var.worker_lookup except keys with no references are omitted"
   value       = { for k, v in data.cloudflare_worker.worker_lookup : k => v.references if v.references != null && length(v.references) > 0 }
